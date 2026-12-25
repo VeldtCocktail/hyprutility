@@ -13,6 +13,10 @@ without reformatting them: it parses the statements it understands
 records their exact spans in the file, and only ever replaces the span you
 edited. Comments, unknown Lua and your formatting survive untouched.
 
+The GUI (v0.2) uses a unified design system: header bar, sidebar
+navigation, cards, dark theme by default (light follows the OS where
+detectable, toggle in the header), one accent colour, 8pt spacing.
+
 ## Layout it expects (priority target)
 
 ```
