@@ -1,0 +1,6 @@
+-- Monitor assignments: PRIMARY_MONITOR and MONITOR1 are usually the same.
+PRIMARY_MONITOR = "DP-1"
+MONITOR1 = "DP-1"
+MONITOR2 = "HDMI-A-1"
+WORKSPACES_PER_MONITOR = 3
+TERMINAL = "kitty"
