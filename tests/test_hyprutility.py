@@ -276,5 +276,22 @@ class TestCheckWarnings(ProjectTestCase):
         self.assertTrue(any("hyprland.conf" in m for m in messages))
 
 
+class TestThemeTokens(unittest.TestCase):
+    def test_dark_and_light_tokens_complete(self):
+        from hyprutility import theme
+        self.assertEqual(set(theme.TOKENS), {"dark", "light"})
+        keys = {"bg", "surface", "surface_2", "border", "text", "muted",
+                "accent", "accent_hover", "on_accent", "success",
+                "warning", "danger", "selected"}
+        for mode, tokens in theme.TOKENS.items():
+            self.assertEqual(set(tokens), keys, mode)
+            for value in tokens.values():
+                self.assertRegex(value, r"^#[0-9A-Fa-f]{6}$")
+        self.assertEqual(theme.TOKENS["dark"]["bg"], "#16171B")
+        self.assertEqual(theme.TOKENS["dark"]["accent"], "#8B9DFF")
+        self.assertEqual(theme.SIDEBAR_WIDTH, 216)
+        self.assertIn(theme.detect_mode(), ("dark", "light"))
+
+
 if __name__ == "__main__":
     unittest.main()
